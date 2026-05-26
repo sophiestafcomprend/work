@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kick-off checklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f2ed;
+    --paper: #fdfcfa;
+    --ink: #1a1714;
+    --ink-muted: #6b6560;
+    --accent: #2d4a3e;
+    --accent-light: #e8f0ec;
+    --warn: #8b3a2a;
+    --warn-light: #f5ebe8;
+    --line: #e0dbd4;
+    --check: #2d4a3e;
+  }
+
+  body {
+    background: var(--bg);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 40px 24px 80px;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  header {
+    margin-bottom: 40px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  h1 em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    max-width: 480px;
+  }
+
+  .progress-bar-wrap {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    min-width: 60px;
+    text-align: right;
+  }
+
+  .section {
+    margin-bottom: 32px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .section-count {
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .section-tag {
+    margin-left: auto;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .tag-critical { background: var(--warn-light); color: var(--warn); }
+  .tag-process { background: var(--accent-light); color: var(--accent); }
+  .tag-soft { background: #ede8f0; color: #4a3270; }
+
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+
+  .item:hover {
+    background: #f8f6f2;
+    border-color: #ccc8c0;
+  }
+
+  .item.checked {
+    background: var(--accent-light);
+    border-color: #b8cec4;
+  }
+
+  .item.checked .item-text {
+    color: var(--ink-muted);
+    text-decoration: line-through;
+    text-decoration-color: #9ab0a8;
+  }
+
+  .item.checked .item-detail {
+    color: #9ab0a8;
+  }
+
+  .checkbox {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #c5c0b8;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .item.checked .checkbox {
+    background: var(--check);
+    border-color: var(--check);
+  }
+
+  .checkmark {
+    display: none;
+    width: 9px;
+    height: 7px;
+  }
+
+  .item.checked .checkmark {
+    display: block;
+  }
+
+  .item-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-text {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+
+  .item-detail {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+    line-height: 1.55;
+    transition: color 0.15s;
+  }
+
+  .reset-btn {
+    display: block;
+    margin: 40px auto 0;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink-muted);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 10px 24px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--ink-muted);
+    color: var(--ink);
+  }
+
+  .done-banner {
+    display: none;
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: var(--accent-light);
+    border: 1px solid #b8cec4;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  .done-banner.visible { display: block; }
+
+  .done-banner p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .done-banner span {
+    font-size: 11px;
+    color: #4a7a6a;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <p class="eyebrow">Comms consultant · Q2 2026</p>
+    <h1>Kick-off<br><em>checklist</em></h1>
+    <p class="subtitle">Go through this before or directly after the kick-off. The goal: no surprises halfway through the project.</p>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+      <div class="progress-label" id="label">0 / 0</div>
+    </div>
+  </header>
+
+  <div id="checklist"></div>
+
+  <div class="done-banner" id="done">
+    <p>Kick-off complete ✓</p>
+    <span>All questions answered. You're ready to begin.</span>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">↺ &nbsp;Reset checklist</button>
+</div>
+
+<script>
+const sections = [
+  {
+    title: "Purpose & scope",
+    tag: "Critical",
+    tagClass: "tag-critical",
+    items: [
+      { text: "What is the actual problem we are solving?", detail: "Not the symptom — the root cause. What happens if this project doesn't happen?" },
+      { text: "Is everyone aligned on what is included — and what is not?", detail: "Scope creep always starts as a small question in a kick-off meeting." },
+      { text: "Are there hidden agendas or internal tensions on the client side?", detail: "Who actually commissioned this, and why now?" },
+      { text: "Has the client done similar projects before? What went wrong?", detail: "Ask directly — it saves time and builds trust." },
+    ]
+  },
+  {
+    title: "Delivery & expectations",
+    tag: "Process",
+    tagClass: "tag-process",
+    items: [
+      { text: "Does the client know what to expect from us — and what not to?", detail: "Clarify the boundary between our role and the client's responsibilities." },
+      { text: "Should presentations and deliverables be in Swedish or English?", detail: "Or both? Ask explicitly — never assume." },
+      { text: "What does the client's approval process look like?", detail: "Who actually decides? How many layers does a delivery pass through?" },
+      { text: "What is the definition of done for this project?", detail: "What does success look like — and who gets to decide?" },
+      { text: "Is there existing material, brand guidelines, or templates we need to follow?", detail: "Ask for them now, not the week before delivery." },
+    ]
+  },
+  {
+    title: "Time & resources",
+    tag: "Process",
+    tagClass: "tag-process",
+    items: [
+      { text: "Is the timeline realistic — and does the client know what it requires of them?", detail: "Feedback rounds, decision meetings, and approvals take time on the client's side." },
+      { text: "Who is our primary contact and do they have the mandate to make decisions?", detail: "A contact who has to check everything upward creates bottlenecks." },
+      { text: "Is the planned budget known internally and does it match the scope?", detail: "Check with the project lead if uncertain." },
+      { text: "Are there known risks — holidays, internal launches, freeze periods?", detail: "Ask about the client's calendar for the coming months." },
+    ]
+  },
+  {
+    title: "Communication & follow-up",
+    tag: "Soft",
+    tagClass: "tag-soft",
+    items: [
+      { text: "Do I know what I need to do directly after this meeting?", detail: "Write down next steps during the meeting — don't wait." },
+      { text: "Does the client know what they need to do after the meeting, and by when?", detail: "Always send a summary with clear action points and deadlines." },
+      { text: "Have we agreed on meeting cadence and communication channel?", detail: "Email, Teams, Slack? Weekly meetings or ad hoc?" },
+      { text: "Are there questions I didn't dare ask in the room?", detail: "Send them in the follow-up email — better late than never." },
+    ]
+  },
+  {
+    title: "My preparation",
+    tag: "Soft",
+    tagClass: "tag-soft",
+    items: [
+      { text: "Have I read up on the client and their industry before the meeting?", detail: "At minimum: a quick look at their site, recent news, and key competitors." },
+      { text: "Do I know who is attending and what their roles are?", detail: "LinkedIn is your friend. Know who is the decision-maker vs. operational." },
+      { text: "Have I prepared at least two clarifying questions beyond the agenda?", detail: "This is the OKR criterion — at least two questions per kick-off." },
+      { text: "Have I aligned with the team internally on what we need to get out of this meeting?", detail: "Not just what the client wants — what do WE need to know to deliver?" },
+    ]
+  },
+];
+
+let state = {};
+
+function totalItems() {
+  return sections.reduce((sum, s) => sum + s.items.length, 0);
+}
+
+function checkedCount() {
+  return Object.values(state).filter(Boolean).length;
+}
+
+function updateProgress() {
+  const total = totalItems();
+  const done = checkedCount();
+  document.getElementById('fill').style.width = (done / total * 100) + '%';
+  document.getElementById('label').textContent = done + ' / ' + total;
+  document.getElementById('done').classList.toggle('visible', done === total);
+}
+
+function toggle(id) {
+  state[id] = !state[id];
+  const el = document.getElementById('item-' + id);
+  el.classList.toggle('checked', state[id]);
+  updateProgress();
+}
+
+function resetAll() {
+  state = {};
+  document.querySelectorAll('.item').forEach(el => el.classList.remove('checked'));
+  updateProgress();
+}
+
+function render() {
+  const container = document.getElementById('checklist');
+  let idCounter = 0;
+
+  sections.forEach(section => {
+    const sec = document.createElement('div');
+    sec.className = 'section';
+
+    const hdr = document.createElement('div');
+    hdr.className = 'section-header';
+    hdr.innerHTML = `
+      <span class="section-title">${section.title}</span>
+      <span class="section-count">${section.items.length} questions</span>
+      <span class="section-tag ${section.tagClass}">${section.tag}</span>
+    `;
+    sec.appendChild(hdr);
+
+    const items = document.createElement('div');
+    items.className = 'items';
+
+    section.items.forEach(item => {
+      const id = idCounter++;
+      state[id] = false;
+
+      const el = document.createElement('div');
+      el.className = 'item';
+      el.id = 'item-' + id;
+      el.onclick = () => toggle(id);
+      el.innerHTML = `
+        <div class="checkbox">
+          <svg class="checkmark" viewBox="0 0 9 7" fill="none">
+            <path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-text">${item.text}</div>
+          ${item.detail ? `<div class="item-detail">${item.detail}</div>` : ''}
+        </div>
+      `;
+      items.appendChild(el);
+    });
+
+    sec.appendChild(items);
+    container.appendChild(sec);
+  });
+
+  updateProgress();
+}
+
+render();
+</script>
+</body>
+</html>
